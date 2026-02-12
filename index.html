@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>병원 CRM 문구 추천 | 성형외과·피부과</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-video-wrap">
+      <div class="hero-gradient"></div>
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="https://cdn.coverr.co/videos/coverr-clean-aesthetic-skincare-product-on-white-background-4697692/1080p/preview.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-content glass">
+      <h1 class="hero-title">성형의 완성은 사후관리,<br>CRM의 시작은 <em>문구 큐레이터</em></h1>
+      <p class="hero-sub">상황에 맞는 발송 문구를 추천하고, 고객에게 보이는 그대로 미리 확인하세요.</p>
+    </div>
+  </div>
+
+  <div class="top-bar glass">
+    <button type="button" class="btn-float" id="btnFilterOpen" aria-label="조건 선택">
+      <span class="btn-float-icon"></span>
+      <span>조건 선택</span>
+    </button>
+    <button type="button" class="btn-theme" id="btnTheme" aria-label="다크 모드 전환">
+      <span class="theme-icon sun">☀</span>
+      <span class="theme-icon moon">☽</span>
+    </button>
+  </div>
+
+  <div class="floating-filter glass" id="floatingFilter">
+    <div class="floating-filter-header">
+      <h2>조건 선택</h2>
+      <button type="button" class="btn-close" id="btnFilterClose" aria-label="닫기">&times;</button>
+    </div>
+    <div class="filter-grid">
+      <div class="filter-group">
+        <label>시술 카테고리</label>
+        <select id="category">
+          <option value="">전체</option>
+          <option value="쁘띠">쁘띠 (보톡스/필러)</option>
+          <option value="레이저">레이저 (토닝/제모)</option>
+          <option value="수술">수술 (눈/코)</option>
+          <option value="피부관리">피부관리 (리프팅/스킨부스터)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>발송 시점 (TPO)</label>
+        <select id="tpo">
+          <option value="">전체</option>
+          <option value="예약 확정">예약 확정</option>
+          <option value="내원 전날 안내">내원 전날 안내</option>
+          <option value="시술 직후 주의사항">시술 직후 주의사항</option>
+          <option value="시술 1주일 후 안부">시술 1주일 후 안부</option>
+          <option value="리터치 시기 안내">리터치 시기 안내 (재방문 유도)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>브랜드 톤앤매너</label>
+        <select id="tone">
+          <option value="">전체</option>
+          <option value="친절하고 부드러운">친절하고 부드러운 스타일</option>
+          <option value="전문적이고 신뢰감 있는">전문적이고 신뢰감 있는 스타일</option>
+          <option value="혜택 중심의 강렬한">혜택 중심의 강렬한 스타일</option>
+        </select>
+      </div>
+    </div>
+    <button type="button" class="btn-search" id="btnSearch">추천 문구 보기</button>
+  </div>
+
+  <div class="overlay" id="filterOverlay"></div>
+
+  <main class="main">
+    <div class="content-grid">
+      <section class="cards-section">
+        <h2 class="section-title">추천 발송 문구</h2>
+        <div id="resultList" class="result-list">
+          <p class="placeholder">조건을 선택한 뒤 <strong>추천 문구 보기</strong>를 눌러 주세요.</p>
+        </div>
+      </section>
+      <aside class="preview-aside glass" id="previewAside">
+        <div class="preview-inner">
+          <h3 class="preview-title">고객 화면 미리보기</h3>
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="kakao-chat">
+                <div class="kakao-bubble-wrap received" id="kakaoBubble">
+                  <div class="kakao-bubble">
+                    <pre class="kakao-text" id="kakaoText">문구를 선택하면 여기에 카카오톡처럼 표시됩니다.</pre>
+                    <span class="kakao-time" id="kakaoTime">오후 2:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="visual-asset" id="visualAsset">
+            <div class="visual-asset-placeholder" id="visualAssetPlaceholder">
+              <span class="visual-icon">🖼</span>
+              <p>이달의 감성 이미지</p>
+              <small>문구와 함께 보내기 좋은 이미지 추천</small>
+            </div>
+            <div class="visual-asset-img-wrap" id="visualAssetImgWrap" hidden>
+              <img class="visual-asset-img" id="visualAssetImg" alt="">
+              <small class="visual-caption-bottom" id="visualCaptionBottom"></small>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 병원 CRM 문구 큐레이터 · 성형외과·피부과 컨설팅</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
